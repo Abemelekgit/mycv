@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
+const calculateAge = (birthDate, today = new Date()) => {
+  const birthdayHasPassed =
+    today.getMonth() > birthDate.getMonth() ||
+    (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate())
+
+  return today.getFullYear() - birthDate.getFullYear() - (birthdayHasPassed ? 0 : 1)
+}
+
 export default function Header() {
   const [zoom, setZoom] = useState(false)
   const shouldReduceMotion = useReducedMotion()
+  const age = calculateAge(new Date(2003, 0, 2))
 
   useEffect(() => {
     function onKey(e) {
@@ -38,7 +47,7 @@ export default function Header() {
             <img src="${baseUrl}avatar.jpg" alt="Abemelek" style="width:110px;height:110px;border-radius:999px;object-fit:cover;border:1px solid #ddd" />
             <div>
               <h1>Abemelek Negusu Lemma</h1>
-              <p class="muted">22 years old • Email: abemelek.negusu@aastustudent.edu.et • Phone: +251 951 106 508 • Addis Ababa, Ethiopia</p>
+              <p class="muted">${age} years old • Email: abemelek.negusu@aastustudent.edu.et • Phone: +251 951 106 508 • Addis Ababa, Ethiopia</p>
             </div>
           </div>
           <div class="section">
@@ -114,7 +123,7 @@ export default function Header() {
         </motion.div>
         <div className="meta">
           <h1>
-            Abemelek Negusu Lemma <span className="muted" aria-label="age">• 22 years old</span>
+            Abemelek Negusu Lemma <span className="muted" aria-label={`${age} years old`}>• {age} years old</span>
           </h1>
           <p className="subtitle">Full-Stack Developer — Targeting Frontend (React) roles • BSc Computer Science (expected Feb 2026) • Engineering Graduate</p>
           <div className="ctas print-hide">
