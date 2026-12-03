@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
 :root{
   /* Palette */
   --bg-0: #111111; /* page base */
@@ -17,14 +19,11 @@
   --transition-medium: 260ms;
 }
 
-/* Import a modern variable font for nicer typography (falls back to system fonts) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-
 *{box-sizing:border-box}
 html,body,#root{height:100%}
 body{
   margin:0;
-  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: 'DM Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.035), transparent), var(--bg-1);
   color:var(--text);
   -webkit-font-smoothing:antialiased;
