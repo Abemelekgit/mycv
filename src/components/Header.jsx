@@ -34,8 +34,9 @@ export default function Header() {
         <head>
           <title>Abemelek Negusu Lemma — Resume</title>
           <meta name="viewport" content="width=device-width,initial-scale=1" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" />
           <style>
-            body{font-family:Inter, Arial, sans-serif;color:#111;padding:24px}
+            body{font-family:'DM Sans', Arial, sans-serif;color:#111;padding:24px}
             h1{margin:0 0 6px 0}
             p.muted{color:#555}
             .section{margin-top:18px}
