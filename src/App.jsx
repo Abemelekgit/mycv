@@ -10,9 +10,10 @@ import Contact from './components/Contact'
 export default function App() {
   return (
     <div className="app-root">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="container">
         <Header />
-        <main className="main-grid">
+        <main className="main-grid" id="main-content" tabIndex="-1">
           <section className="content">
             <About />
             <Experience />

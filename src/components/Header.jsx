@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 export default function Header() {
   const [zoom, setZoom] = useState(false)
+  const shouldReduceMotion = useReducedMotion()
 
   useEffect(() => {
     function onKey(e) {
@@ -84,14 +85,32 @@ export default function Header() {
   }
 
   return (
-    <motion.header className="header" initial={{opacity:0, y:-10}} animate={{opacity:1, y:0}} transition={{duration:0.6}}>
+    <motion.header
+      className="header"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
+    >
       <div className="profile">
-        <motion.div className="avatar-wrapper" whileHover={{scale:1.03}} transition={{type:'spring', stiffness:200}}>
+        <motion.div
+          className="avatar-wrapper"
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+          transition={{ type: 'spring', stiffness: 200 }}
+        >
           {/* Place your photo at public/avatar.jpg */}
-            <motion.picture whileHover={{ scale: 1.03 }} transition={{ type: 'spring', stiffness: 260 }}>
-              <source srcSet={`${baseUrl}avatar.webp`} type="image/webp" />
-              <img src={`${baseUrl}avatar.jpg`} alt="Abemelek Negusu Lemma" className="avatar" onClick={() => setZoom(true)} style={{cursor:'zoom-in'}}/>
-            </motion.picture>
+            <motion.button
+              className="avatar-zoom"
+              type="button"
+              aria-label="Enlarge profile photo"
+              onClick={() => setZoom(true)}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+              transition={{ type: 'spring', stiffness: 260 }}
+            >
+              <picture>
+                <source srcSet={`${baseUrl}avatar.webp`} type="image/webp" />
+                <img src={`${baseUrl}avatar.jpg`} alt="" className="avatar" />
+              </picture>
+            </motion.button>
         </motion.div>
         <div className="meta">
           <h1>
@@ -107,8 +126,21 @@ export default function Header() {
       </div>
       {/* Zoom lightbox */}
       {zoom && (
-        <motion.div className="lightbox" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setZoom(false)}>
-          <motion.div className="lightbox-inner" initial={{scale:0.9}} animate={{scale:1}} transition={{type:'spring',stiffness:200}} onClick={(e)=>e.stopPropagation()}>
+        <motion.div
+          className="lightbox"
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+          transition={shouldReduceMotion ? { duration: 0 } : undefined}
+          onClick={() => setZoom(false)}
+        >
+          <motion.div
+            className="lightbox-inner"
+            initial={shouldReduceMotion ? false : { scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 200 }}
+            onClick={(e) => e.stopPropagation()}
+          >
               <picture>
               <source srcSet={`${baseUrl}avatar.webp`} type="image/webp" />
               <img src={`${baseUrl}avatar.jpg`} alt="Abemelek — zoom" className="lightbox-img" />
